@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Blinding Lights",
+        "artist": "The Weeknd",
+        "album": "After Hours",
+        "duration": 200
+    },
+    {
+        "name": "Yellow",
+        "artist": "Coldplay",
+        "album": "Parachutes",
+        "duration": 266
+    },
+    {
+        "name": "Let It Happen",
+        "artist": "Tame Impala",
+        "album": "Currents",
+        "duration": 468
+    },
+    {
+        "name": "Hong Kong",
+        "artist": "The Weekend",
+        "album": "Hong Kong",
+        "duration": 260,
+        "liked": false
+    }
+]

@@ -1,0 +1,102 @@
+import json
+def search_song(songs, search):
+    search = search.strip().lower()
+    for index, song in enumerate(songs):
+        if search in song["name"].lower():   # partial match works too
+            return index
+    return None
+
+def next_song(songs, current_index):
+    if current_index < len(songs) - 1:
+        return current_index + 1
+    print("This is the last song.")
+    return current_index
+
+def previous_song(songs, current_index):
+    if current_index > 0:
+        return current_index - 1
+    print("This is the first song.")
+    return current_index
+
+def display_song(songs, current_index):
+    song = songs[current_index]
+    minutes, seconds = divmod(song["duration"], 60)
+    print("Name:", song["name"])
+    print("Artist:", song["artist"])
+    print("Album:", song["album"])
+    print(f"Duration: {minutes}:{seconds:02d}")
+def add_song(songs):
+    name = input("Song name: ").strip()
+    artist = input("Artist: ").strip()
+    album = input("Album: ").strip()
+
+    if not name or not artist:
+        print("Name and artist can't be empty.")
+        return
+
+    try:
+        duration = int(input("Duration in seconds: "))
+        if duration <= 0:
+            raise ValueError
+    except ValueError:
+        print("Duration must be a positive whole number.")
+        return
+
+    songs.append({
+        "name": name,
+        "artist": artist,
+        "album": album,
+        "duration": duration,
+        "liked": False
+    })
+    save_songs(songs)
+    print(f"'{name}' added!")
+def save_songs(songs):
+    with open("songs.json","w") as songs_file:
+        json.dump(songs,songs_file,indent=4)
+def load_songs():
+    try:
+        with open("songs.json","r") as songs_file:
+            return json.load(songs_file)
+    except(FileNotFoundError,json.JSONDecodeError):
+        return [
+    {"name": "Blinding Lights", "artist": "The Weeknd", "album": "After Hours", "duration": 200},
+    {"name": "Yellow", "artist": "Coldplay", "album": "Parachutes", "duration": 266},
+]
+songs=load_songs()
+current_index = 0
+
+while True:
+    print("\n===== MY SPOTIFY =====")
+    print("1. Display current song")
+    print("2. Next song")
+    print("3. Previous song")
+    print("4. Search song")
+    print("5. Add song")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ").strip()
+
+    if choice == "1":
+        display_song(songs, current_index)
+    elif choice == "2":
+        current_index = next_song(songs, current_index)
+        display_song(songs, current_index)
+    elif choice == "3":
+        current_index = previous_song(songs, current_index)
+        display_song(songs, current_index)
+    elif choice == "4":
+        query = input("Enter song name: ")
+        result = search_song(songs, query)
+        if result is None:
+            print("Song not found!")
+        else:
+            current_index = result
+            display_song(songs, current_index)
+    elif choice == "5":
+        add_song(songs)
+    elif choice == "6":
+        print("Goodbye!")
+        break
+    else:
+        print("invalid choice ,try again")
