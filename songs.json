@@ -3,7 +3,8 @@
         "name": "Blinding Lights",
         "artist": "The Weeknd",
         "album": "After Hours",
-        "duration": 200
+        "duration": 200,
+        "liked": true
     },
     {
         "name": "Yellow",

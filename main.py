@@ -63,6 +63,22 @@ def load_songs():
     {"name": "Blinding Lights", "artist": "The Weeknd", "album": "After Hours", "duration": 200},
     {"name": "Yellow", "artist": "Coldplay", "album": "Parachutes", "duration": 266},
 ]
+def toggle_like(songs, current_index):
+    song=songs[current_index]
+    song["liked"] = not song.get("liked",False)#set song[liked] equal to opposite of its current value so we can like unlike it 
+    save_songs(songs)
+    if song["liked"]:
+        print("liked",song["name"])
+    else:
+        print("unliked",song["name"])
+def show_liked(songs):
+    count=0
+    for song in songs:
+        if song.get("liked",False)==True: #The False here doesn't mean "set it to false." It means "if the key is missing, use False instead of crashing.
+            print(song["name"],song["artist"])
+            count+=1
+    if count==0:
+        print("no liked songs yet")        
 songs=load_songs()
 current_index = 0
 
@@ -73,7 +89,9 @@ while True:
     print("3. Previous song")
     print("4. Search song")
     print("5. Add song")
-    print("6. Exit")
+    print("6. Like/Unlike current song")
+    print("7. show liked songs ")
+    print("8. Exit")
 
     choice = input("Enter your choice: ").strip()
 
@@ -96,7 +114,12 @@ while True:
     elif choice == "5":
         add_song(songs)
     elif choice == "6":
+        toggle_like(songs,current_index)
+    elif choice == "7":
+        show_liked(songs)
+    elif choice == "8":
         print("Goodbye!")
         break
     else:
         print("invalid choice ,try again")
+        
