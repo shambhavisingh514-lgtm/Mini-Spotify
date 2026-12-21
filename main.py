@@ -91,9 +91,29 @@ def show_recent(recent):
         return
     for number, song in enumerate(recent,1):    
         print(number,song["name"],song["artist"])
-
+def save_playlists(playlists):
+    with open("playlists.json","w") as playlists_file:
+        json.dump(playlists,playlists_file,indent=4)
+def load_playlists():
+    try:
+        with open("playlists.json","r") as playlists_file:
+            return json.load(playlists_file)
+    except(FileNotFoundError,json.JSONDecodeError):
+        return {}
+def create_playlist(playlists):
+    name = input("playlist name: ").strip()
+    if not name:
+        print("name is needed ")
+        return
+    if name in playlists:
+        print("name already in use")
+        return
+    playlists[name]=[]
+    save_playlists(playlists)
+    print("playlist created ")
 
 songs=load_songs()
+playlists=load_playlists()
 current_index = 0
 recent=[]
 while True:
@@ -106,7 +126,8 @@ while True:
     print("6. Like/Unlike current song")
     print("7. show liked songs ")
     print("8. Recently played")
-    print("9. Exit")
+    print("9. create a playlist")
+    print("10. Exit")
 
     choice = input("Enter your choice: ").strip()
 
@@ -137,6 +158,8 @@ while True:
     elif choice == "8":
         show_recent(recent)
     elif choice == "9":
+        create_playlist(playlists)
+    elif choice == "10":
         print("Goodbye!")
         break
     else:
