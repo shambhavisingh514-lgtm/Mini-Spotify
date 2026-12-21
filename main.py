@@ -79,9 +79,23 @@ def show_liked(songs):
             count+=1
     if count==0:
         print("no liked songs yet")        
+def add_to_recent(recent,song):
+    if song in recent:
+        recent.remove(song)
+    recent.insert(0,song)
+    if len(recent)>5:
+        recent.pop()
+def show_recent(recent):
+    if not recent:
+        print("No recently played songs yet")
+        return
+    for number, song in enumerate(recent,1):    
+        print(number,song["name"],song["artist"])
+
+
 songs=load_songs()
 current_index = 0
-
+recent=[]
 while True:
     print("\n===== MY SPOTIFY =====")
     print("1. Display current song")
@@ -91,7 +105,8 @@ while True:
     print("5. Add song")
     print("6. Like/Unlike current song")
     print("7. show liked songs ")
-    print("8. Exit")
+    print("8. Recently played")
+    print("9. Exit")
 
     choice = input("Enter your choice: ").strip()
 
@@ -99,9 +114,11 @@ while True:
         display_song(songs, current_index)
     elif choice == "2":
         current_index = next_song(songs, current_index)
+        add_to_recent(recent,songs[current_index])
         display_song(songs, current_index)
     elif choice == "3":
         current_index = previous_song(songs, current_index)
+        add_to_recent(recent,songs[current_index])
         display_song(songs, current_index)
     elif choice == "4":
         query = input("Enter song name: ")
@@ -118,6 +135,8 @@ while True:
     elif choice == "7":
         show_liked(songs)
     elif choice == "8":
+        show_recent(recent)
+    elif choice == "9":
         print("Goodbye!")
         break
     else:
