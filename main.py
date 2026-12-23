@@ -111,6 +111,23 @@ def create_playlist(playlists):
     playlists[name]=[]
     save_playlists(playlists)
     print("playlist created ")
+def add_to_playlist(playlists,songs,current_index):
+    if not playlists:
+        print("make a playlist first")
+        return
+    for name in playlists:
+        print (name)
+    choice_name=input("Enter the name of the playlist: ").strip()
+    if choice_name not in playlists:
+        print("No playlist exists with this name")
+        return
+    song_name = songs[current_index]["name"]
+    if song_name in playlists[choice_name]:
+        print("song is already present")
+        return
+    playlists[choice_name].append (song_name)
+    save_playlists(playlists)
+    print("song added to playlist")
 
 songs=load_songs()
 playlists=load_playlists()
@@ -127,7 +144,8 @@ while True:
     print("7. show liked songs ")
     print("8. Recently played")
     print("9. create a playlist")
-    print("10. Exit")
+    print("10. Add current song to playlist")
+    print("11. Exit")
 
     choice = input("Enter your choice: ").strip()
 
@@ -160,6 +178,8 @@ while True:
     elif choice == "9":
         create_playlist(playlists)
     elif choice == "10":
+        add_to_playlist(playlists,songs,current_index)
+    elif choice == "11":
         print("Goodbye!")
         break
     else:
