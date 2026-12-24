@@ -128,7 +128,36 @@ def add_to_playlist(playlists,songs,current_index):
     playlists[choice_name].append (song_name)
     save_playlists(playlists)
     print("song added to playlist")
-
+def show_playlist(playlists):
+    if not playlists:
+        print("No playlists yet .Create one first")
+        return
+    for name in playlists:
+        print(name)
+    choice_name=input("Enter the name of the playlist: ").strip()
+    if choice_name not in playlists:
+        print("No such playlist exists")
+        return
+    if not playlists[choice_name]:
+        print("The playlist is empty")
+        return
+    for number ,song_name in enumerate(playlists[choice_name],1):
+        print (number,song_name)
+def delete_playlist(playlists):
+    if not playlists:
+        print("No playlists yet. Create one first")
+        return
+    for name in playlists:
+        print(name)
+    choice_name=input("Enter the name of the playlist: ").strip()
+    if choice_name not in playlists:
+        print("No such playlist exists")
+        return
+    choice= input("Are you sure?").strip().lower()
+    if (choice in {"y","yes"}):
+        del playlists[choice_name]
+        save_playlists(playlists)
+        print("Playlist has been deleted")
 songs=load_songs()
 playlists=load_playlists()
 current_index = 0
@@ -145,7 +174,10 @@ while True:
     print("8. Recently played")
     print("9. create a playlist")
     print("10. Add current song to playlist")
-    print("11. Exit")
+    print("11. View playlist")
+    print("12. Delete playlist")
+    print("13. Exit")
+
 
     choice = input("Enter your choice: ").strip()
 
@@ -180,6 +212,10 @@ while True:
     elif choice == "10":
         add_to_playlist(playlists,songs,current_index)
     elif choice == "11":
+        show_playlist(playlists)
+    elif choice == "12":
+        delete_playlist(playlists)
+    elif choice == "13":
         print("Goodbye!")
         break
     else:
