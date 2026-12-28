@@ -158,10 +158,22 @@ def delete_playlist(playlists):
         del playlists[choice_name]
         save_playlists(playlists)
         print("Playlist has been deleted")
+def add_to_queue(queue,songs,current_index):
+    song=songs[current_index]
+    queue.append({"name":song['name'],"artist":song['artist']})
+    print(f"{song['name']} added!.Songs waiting:{len(queue)}")
+def show_queue(queue):
+    if not queue:
+        print("queue is empty")
+        return
+    for number,song in enumerate(queue,1):
+        print(number,song["name"],song["artist"])
+    
 songs=load_songs()
 playlists=load_playlists()
 current_index = 0
 recent=[]
+queue=[] 
 while True:
     print("\n===== MY SPOTIFY =====")
     print("1. Display current song")
@@ -176,7 +188,9 @@ while True:
     print("10. Add current song to playlist")
     print("11. View playlist")
     print("12. Delete playlist")
-    print("13. Exit")
+    print("13. Add song to queue")
+    print("14. Show queue")
+    print("15. Exit")
 
 
     choice = input("Enter your choice: ").strip()
@@ -216,6 +230,10 @@ while True:
     elif choice == "12":
         delete_playlist(playlists)
     elif choice == "13":
+        add_to_queue(queue,songs,current_index)
+    elif choice == "14":
+        show_queue(queue)
+    elif choice == "15":
         print("Goodbye!")
         break
     else:
