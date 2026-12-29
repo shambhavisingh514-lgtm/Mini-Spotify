@@ -24,5 +24,12 @@
         "album": "Hong Kong",
         "duration": 260,
         "liked": false
+    },
+    {
+        "name": "cherry",
+        "artist": "lana del rey",
+        "album": "lust for life",
+        "duration": 180,
+        "liked": false
     }
 ]

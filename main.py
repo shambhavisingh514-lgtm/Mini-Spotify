@@ -1,4 +1,5 @@
 import json
+import random
 def search_song(songs, search):
     search = search.strip().lower()
     for index, song in enumerate(songs):
@@ -6,16 +7,21 @@ def search_song(songs, search):
             return index
     return None
 
-def next_song(songs, current_index,queue):
+def next_song(songs, current_index,queue,shuffle):
     if queue:
         song = queue.pop(0)
         current_index=songs.index(song)
         return current_index
+    if shuffle:
+        index = random.randint(0,len(songs-1))
+        if len(songs)>1:
+            while index == current_index:
+                index=random.randint(0,len(songs)-1)
+        return index
     if current_index < len(songs) - 1:
         return current_index + 1
     print("This is the last song.")
     return current_index
-
 def previous_song(songs, current_index):
     if current_index > 0:
         return current_index - 1
@@ -172,13 +178,19 @@ def show_queue(queue):
         return
     for number,song in enumerate(queue,1):
         print(number,song["name"],song["artist"])
-
-    
+def toggle_shuffle(shuffle):
+    shuffle = not shuffle
+    if shuffle:
+        print("shuffle is On")
+    else:
+        print("shuffle is OFF")
+    return shuffle
 songs=load_songs()
 playlists=load_playlists()
 current_index = 0
 recent=[]
 queue=[] 
+shuffle = False 
 while True:
     print("\n===== MY SPOTIFY =====")
     print("1. Display current song")
@@ -195,7 +207,8 @@ while True:
     print("12. Delete playlist")
     print("13. Add song to queue")
     print("14. Show queue")
-    print("15. Exit")
+    print("15. Toggle shuffle")
+    print("16. Exit")
 
 
     choice = input("Enter your choice: ").strip()
@@ -203,7 +216,7 @@ while True:
     if choice == "1":
         display_song(songs, current_index)
     elif choice == "2":
-        current_index = next_song(songs, current_index,queue)
+        current_index = next_song(songs, current_index,queue,shuffle)
         add_to_recent(recent,songs[current_index])
         display_song(songs, current_index)
     elif choice == "3":
@@ -239,6 +252,9 @@ while True:
     elif choice == "14":
         show_queue(queue)
     elif choice == "15":
+        shuffle = toggle_shuffle(shuffle)
+        print (shuffle)
+    elif choice == "16":
         print("Goodbye!")
         break
     else:
