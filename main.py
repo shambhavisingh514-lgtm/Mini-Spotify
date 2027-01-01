@@ -220,7 +220,26 @@ def search_menu(songs,current_index):
         print("song not found ")
         return current_index
     return result 
-    
+def show_sorted(songs):
+    print("1. Name")
+    print("2. Artist")
+    print("3. Duration")
+    sort_choice = input("Sort by: ").strip()
+    if sort_choice == "1":
+        field = "name"
+    elif sort_choice == "2":
+        field = "artist"
+    elif sort_choice == "3":
+        field = "duration"
+    else:
+        print("Invalid choice")
+        return
+    if field == "duration":
+        sorted_songs = sorted(songs, key=lambda song: song[field])
+    else:
+        sorted_songs = sorted(songs, key=lambda song: song[field].lower())
+    for number, song in enumerate(sorted_songs, 1):
+        print(number, song["name"], song["artist"], song["duration"])
 songs=load_songs()
 playlists=load_playlists()
 current_index = 0
@@ -246,7 +265,8 @@ while True:
     print("14. Show queue")
     print("15. Toggle shuffle")
     print("16. Toggle repeat")
-    print("17. Exit")
+    print("17. show sorted songs ")
+    print("18. Exit")
 
 
     choice = input("Enter your choice: ").strip()
@@ -291,6 +311,8 @@ while True:
     elif choice == "16":
         repeat = cycle_repeat(repeat)
     elif choice == "17":
+        show_sorted(songs)
+    elif choice == "18":
         print("Goodbye!")
         break
     else:
