@@ -4,13 +4,15 @@
         "artist": "The Weeknd",
         "album": "After Hours",
         "duration": 200,
-        "liked": true
+        "liked": true,
+        "plays": 3
     },
     {
         "name": "Yellow",
         "artist": "Coldplay",
         "album": "Parachutes",
-        "duration": 266
+        "duration": 266,
+        "plays": 2
     },
     {
         "name": "Let It Happen",

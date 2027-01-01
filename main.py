@@ -246,6 +246,11 @@ def record_play(songs,current_index):
     song=songs[current_index]
     song["plays"]=song.get("plays",0)+1
     save_songs(songs)
+def show_most_played(songs):
+    songs_sorted=sorted(songs,key = lambda song:song.get("plays",0),reverse=True)
+    top_songs=songs_sorted[:5]
+    for number,song in enumerate(top_songs,1):
+        print(number,song["name"],song["artist"],song.get("plays",0))
 
 songs=load_songs()
 playlists=load_playlists()
@@ -275,7 +280,8 @@ while True:
     print("15. Toggle shuffle")
     print("16. Toggle repeat")
     print("17. show sorted songs ")
-    print("18. Exit")
+    print("18. Most played songs")
+    print("19. Exit")
 
 
     choice = input("Enter your choice: ").strip()
@@ -326,6 +332,8 @@ while True:
     elif choice == "17":
         show_sorted(songs)
     elif choice == "18":
+        show_most_played(songs)
+    elif choice == "19":
         print("Goodbye!")
         break
     else:
