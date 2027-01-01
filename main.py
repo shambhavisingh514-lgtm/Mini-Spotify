@@ -39,6 +39,7 @@ def display_song(songs, current_index):
     print("Artist:", song["artist"])
     print("Album:", song["album"])
     print(f"Duration: {minutes}:{seconds:02d}")
+    print("Plays:",song.get("plays", 0))
 def add_song(songs):
     name = input("Song name: ").strip()
     artist = input("Artist: ").strip()
@@ -61,7 +62,8 @@ def add_song(songs):
         "artist": artist,
         "album": album,
         "duration": duration,
-        "liked": False
+        "liked": False,
+        "plays":0
     })
     save_songs(songs)
     print(f"'{name}' added!")
@@ -174,7 +176,7 @@ def delete_playlist(playlists):
         print("Playlist has been deleted")
 def add_to_queue(queue,songs,current_index):
     song=songs[current_index]
-    queue.append({"name":song['name'],"artist":song['artist']})
+    queue.append(song)
     print(f"{song['name']} added!.Songs waiting:{len(queue)}")
 def show_queue(queue):
     if not queue:
@@ -240,13 +242,20 @@ def show_sorted(songs):
         sorted_songs = sorted(songs, key=lambda song: song[field].lower())
     for number, song in enumerate(sorted_songs, 1):
         print(number, song["name"], song["artist"], song["duration"])
+def record_play(songs,current_index):
+    song=songs[current_index]
+    song["plays"]=song.get("plays",0)+1
+    save_songs(songs)
+
 songs=load_songs()
 playlists=load_playlists()
 current_index = 0
 recent=[]
 queue=[] 
 shuffle = False 
-repeat = "Off"
+repeat = "off"
+add_to_recent(recent, songs[current_index])
+record_play(songs,current_index)
 while True:
     print("\n===== MY SPOTIFY =====")
     print("1. Display current song")
@@ -276,14 +285,19 @@ while True:
     elif choice == "2":
         current_index = next_song(songs, current_index,queue,shuffle,repeat)
         add_to_recent(recent,songs[current_index])
+        record_play(songs,current_index)
         display_song(songs, current_index)
+    
     elif choice == "3":
         current_index = previous_song(songs, current_index)
         add_to_recent(recent,songs[current_index])
+        record_play(songs,current_index)
         display_song(songs, current_index)
+
     elif choice == "4":
         current_index = search_menu(songs, current_index)
         add_to_recent(recent, songs[current_index])
+        record_play(songs,current_index)
         display_song(songs, current_index)
     elif choice == "5":
         add_song(songs)
@@ -307,7 +321,6 @@ while True:
         show_queue(queue)
     elif choice == "15":
         shuffle = toggle_shuffle(shuffle)
-        print (shuffle)
     elif choice == "16":
         repeat = cycle_repeat(repeat)
     elif choice == "17":
