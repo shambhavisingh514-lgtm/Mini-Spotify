@@ -1,9 +1,9 @@
 import json
 import random
-def search_song(songs, search):
+def search_song(songs,search,field):
     search = search.strip().lower()
     for index, song in enumerate(songs):
-        if search in song["name"].lower():   # partial match works too
+        if search in song[field].lower():   # partial match works too
             return index
     return None
 
@@ -200,6 +200,27 @@ def cycle_repeat(repeat):
         repeat="off"
         print("Repeat is off")
     return repeat
+def search_menu(songs,current_index):
+    print("1. Name")
+    print("2. Artist")
+    print("3. Album")
+    field_choice= input("search by : ").strip()
+    if field_choice == "1":
+        field = "name"
+    elif field_choice == "2":
+        field = "artist"
+    elif field_choice == "3":
+        field = "album"
+    else:
+        print("Invalid choice")
+        return current_index
+    query = input ("Enter text to search : ")
+    result = search_song(songs,query,field)
+    if result is None : 
+        print("song not found ")
+        return current_index
+    return result 
+    
 songs=load_songs()
 playlists=load_playlists()
 current_index = 0
@@ -241,13 +262,9 @@ while True:
         add_to_recent(recent,songs[current_index])
         display_song(songs, current_index)
     elif choice == "4":
-        query = input("Enter song name: ")
-        result = search_song(songs, query)
-        if result is None:
-            print("Song not found!")
-        else:
-            current_index = result
-            display_song(songs, current_index)
+        current_index = search_menu(songs, current_index)
+        add_to_recent(recent, songs[current_index])
+        display_song(songs, current_index)
     elif choice == "5":
         add_song(songs)
     elif choice == "6":
